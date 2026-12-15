@@ -1,4 +1,4 @@
-name: Render Kasih Aba Aba combo
+name: Render Kasih Aba Aba v3 tes8s
 on:
   workflow_dispatch:
 jobs:
@@ -7,7 +7,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        chunk: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+        include:
+          - comp: AbaTes30
+            out: preview.mp4
+            extra: --scale=0.5
+          - comp: AbaTes60
+            out: master.mp4
+            extra: ""
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -15,14 +21,9 @@ jobs:
           node-version: 20
       - run: npm install --no-audit --no-fund
       - run: npx remotion browser ensure
-      - name: Render chunk
-        run: |
-          START=$(( ${{ matrix.chunk }} * 111 ))
-          END=$(( START + 110 ))
-          if [ $END -gt 2219 ]; then END=2219; fi
-          npx remotion render src/index.ts Aba60 chunk-${{ matrix.chunk }}.mp4 --frames=$START-$END --codec=h264 --crf=16 --concurrency=1
+      - run: npx remotion render src/index.ts ${{ matrix.comp }} ${{ matrix.out }} ${{ matrix.extra }} --codec=h264 --crf=16 --concurrency=1
       - uses: actions/upload-artifact@v4
         with:
-          name: chunk-${{ matrix.chunk }}
-          path: chunk-${{ matrix.chunk }}.mp4
+          name: ${{ matrix.comp }}
+          path: ${{ matrix.out }}
           retention-days: 1
