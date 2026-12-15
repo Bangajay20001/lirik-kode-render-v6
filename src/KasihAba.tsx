@@ -153,7 +153,7 @@ export const KasihAba: React.FC = () => {
           {lines.map((ln,slot)=>{
             const isActive = ln.kind==='ph' && ln.idx===activeIdx;
             const dist = Math.abs(slot-activeSlot);
-            const op = isActive?1:dist===1?0.62:dist===2?0.36:0.18;
+            const op = isActive?1:dist===1?0.62:dist===2?0.30:dist===3?0.10:0;
             const blur = isActive?0:dist===1?2.6:dist===2?6:11;
             return (
               <div key={slot} style={{height:LH,display:'flex',alignItems:'center',whiteSpace:'pre',
