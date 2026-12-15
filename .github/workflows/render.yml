@@ -1,4 +1,4 @@
-name: Render Kasih Aba Aba v3 tes8s
+name: Render Kasih Aba Aba v3 full37s
 on:
   workflow_dispatch:
 jobs:
@@ -8,10 +8,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - comp: AbaTes30
+          - comp: Aba30
             out: preview.mp4
             extra: --scale=0.5
-          - comp: AbaTes60
+          - comp: Aba60
             out: master.mp4
             extra: ""
     steps:

@@ -64,7 +64,7 @@ const mix=(a:string,b:string,p:number)=>{const A=hexRgb(a),B=hexRgb(b);return `r
 const lerp=(a:number,b:number,p:number)=>a+(b-a)*p;
 
 export const KasihAba:React.FC=()=>{
-  const frame=useCurrentFrame();const{fps}=useVideoConfig();const t=frame/fps+18.0; // TES 8s: segmen 18.0-26.0
+  const frame=useCurrentFrame();const{fps}=useVideoConfig();const t=frame/fps; // FULL 37s: segmen 01:30-02:07
   const ease={easing:Easing.inOut(Easing.cubic),extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const};
   const LH=92, FS=58, CW=35.0;
   let activeIdx=3;
@@ -120,7 +120,7 @@ export const KasihAba:React.FC=()=>{
   const jjFlash=tier==='A'?0.16*jjHit:tier==='B'?0.07*jjHit:0.02*jjHit;
   const punch=jjZoom; // JJ menggantikan punch lama, kamera sinematik tetap di baseScale
   const rgbSplit=(tier==='A'?13:tier==='B'?6:0)*jjHit;
-  const endPull=t>25.35?lerp(1,0.86,smooth(Math.min(1,(t-25.35)/0.6))):1;
+  const endPull=t>36.35?lerp(1,0.86,smooth(Math.min(1,(t-36.35)/0.6))):1;
   const scale=baseScale*breath*punch*endPull;
   const shakeX=(tier==='A'?18:tier==='B'?9:0)*jjHit*Math.sin(t*95);
   const shakeY=(tier==='A'?12:tier==='B'?6:0)*jjHit*Math.cos(t*83);
