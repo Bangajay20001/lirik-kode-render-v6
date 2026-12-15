@@ -140,12 +140,29 @@ export const KasihAba: React.FC = () => {
         transform:`perspective(1500px) translate(${whipX+shakeX}px,${shakeY}px) scale(${scale}) rotateX(${rotX}deg) rotateY(${tiltY}deg) rotateZ(${tiltZ}deg)`,
         filter:`blur(${Math.min(3,whipBlur+jjBlur).toFixed(2)}px)`,
         fontFamily:"'DejaVu Sans Mono',monospace"}}>
-        <div style={{display:'flex',gap:24,alignItems:'center',fontSize:27,marginLeft:70,marginBottom:8,
-          filter:'blur(0.6px)',opacity:0.95,transform:`translateX(${(-whipX*0.35).toFixed(1)}px)`}}>
-          <span style={{color:'#e2e8f0',borderBottom:`3px solid ${accent}`,paddingBottom:4}}>▣ jay.rs ●</span>
-          <span style={{color:'#475569'}}>▣ aba.rs</span>
+        <div style={{display:'flex',gap:18,alignItems:'center',fontSize:26,marginLeft:70,marginBottom:8,
+          opacity:0.98,transform:`translateX(${(-whipX*0.35).toFixed(1)}px)`}}>
+          <span style={{display:'flex',gap:8}}>
+            <span style={{width:17,height:17,borderRadius:'50%',background:'#ff5f57',boxShadow:'0 0 12px #ff5f5788'}}/>
+            <span style={{width:17,height:17,borderRadius:'50%',background:'#febc2e',boxShadow:'0 0 12px #febc2e88'}}/>
+            <span style={{width:17,height:17,borderRadius:'50%',background:'#28c840',boxShadow:'0 0 12px #28c84088'}}/>
+          </span>
+          <span style={{color:'#e2e8f0',background:'rgba(30,41,59,0.85)',border:`1px solid ${accent}66`,
+            borderBottom:`3px solid ${accent}`,padding:'5px 14px',borderRadius:'8px 8px 0 0'}}>kasih-aba-aba.ts ●</span>
+          <span style={{color:'#94a3b8',padding:'5px 10px'}}>jay.rs</span>
         </div>
-        <div style={{fontSize:23,color:'#475569',marginLeft:70,marginBottom:30,filter:'blur(0.8px)'}}>
+        <div style={{position:'absolute',left:16,top:64,width:100,fontSize:17,lineHeight:1.75,
+          color:'#475569',opacity:0.85,transform:`translateX(${(-whipX*0.2).toFixed(1)}px)`,
+          borderRight:'1px solid rgba(100,116,139,0.25)',paddingRight:10,textAlign:'left'}}>
+          <div style={{color:'#64748b',letterSpacing:2}}>EXPLORER</div>
+          <div>▾ src</div>
+          <div style={{color:'#e2e8f0'}}>  aba.ts</div>
+          <div>  jay.rs</div>
+          <div>  hati.ts</div>
+          <div>▸ public</div>
+          <div>  package.json</div>
+        </div>
+        <div style={{fontSize:23,color:'#64748b',marginLeft:70,marginBottom:26}}>
           cerminretak › src › aba.rs › async fn kasih_aba_aba()
         </div>
         <div style={{position:'relative',height:LH*8,overflow:'visible'}}>
@@ -214,6 +231,22 @@ export const KasihAba: React.FC = () => {
               <div style={{color:'#cbd5e1'}}>{gagAlt} <span style={{color:'#34d399'}}>{'-> Always'}</span></div>
             </div>
           )}
+        </div>
+              <div style={{marginLeft:70,marginTop:26,width:640,opacity:0.92,
+          transform:`translateX(${(whipX*0.5).toFixed(1)}px)`}}>
+          <div style={{display:'flex',gap:22,fontSize:19,letterSpacing:1.5,color:'#64748b',
+            borderTop:'1px solid rgba(100,116,139,0.35)',paddingTop:12}}>
+            <span>PROBLEMS</span><span>OUTPUT</span><span>DEBUG CONSOLE</span>
+            <span style={{color:'#e2e8f0',borderBottom:`2px solid ${accent}`,paddingBottom:3}}>TERMINAL</span>
+          </div>
+          <div style={{fontSize:25,marginTop:14,color:'#cbd5e1',whiteSpace:'pre'}}>
+            <span style={{color:'#3dff8e'}}>$</span>{' bun run kasih-aba-aba.ts'}
+            <span style={{display:'inline-block',width:8,height:26,marginLeft:8,verticalAlign:'-4px',
+              background:'#e2e8f0',opacity:Math.floor(t*1.6)%2===0?0.9:0.25}}/>
+          </div>
+          <div style={{fontSize:21,marginTop:8,color:'#475569',whiteSpace:'pre'}}>
+            {'  ✓ compiled in '}{(0.8+0.4*Math.abs(Math.sin(Math.floor(t*2)))).toFixed(1)}{'s — aba-aba ready'}
+          </div>
         </div>
       </div>
       {Array.from({length:42}).map((_,i)=>{
